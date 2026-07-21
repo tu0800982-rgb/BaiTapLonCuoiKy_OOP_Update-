@@ -44,11 +44,14 @@ class BusBookingApplicationTests {
 
     @Test
     void bookingSearchVerifiesPhoneAndCancellationReleasesSeat() throws Exception {
-        mockMvc.perform(get("/api/bookings/search").param("bookingId", "BKG-001").param("phone", "0900000001"))
+        String loginContent = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("{\"phone\":\"0987654321\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String token = objectMapper.readTree(loginContent).path("data").path("accessToken").asText();
+        mockMvc.perform(get("/api/bookings/search").header("X-Session-Token", token).param("bookingId", "BKG-001").param("phone", "0900000001"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.bookingId").value("BKG-001"))
                 .andExpect(jsonPath("$.data.customerName").value("Customer 001"));
-        mockMvc.perform(put("/api/bookings/BKG-001/cancel")).andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("CANCELLED"));
-        mockMvc.perform(get("/api/bookings/search").param("bookingId", "BKG-001").param("phone", "0900000001"))
+        mockMvc.perform(put("/api/bookings/BKG-001/cancel").header("X-Session-Token", token)).andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("CANCELLED"));
+        mockMvc.perform(get("/api/bookings/search").header("X-Session-Token", token).param("bookingId", "BKG-001").param("phone", "0900000001"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.data.bookingStatus").value("CANCELLED"))
                 .andExpect(jsonPath("$.data.ticketStatus").value("CANCELLED"));
         mockMvc.perform(get("/api/trips/TRP-001/seats")).andExpect(status().isOk())

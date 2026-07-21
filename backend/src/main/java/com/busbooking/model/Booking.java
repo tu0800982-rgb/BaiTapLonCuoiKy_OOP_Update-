@@ -14,6 +14,7 @@ public class Booking {
     private BigDecimal totalPrice;
     private BookingStatus status;
     private LocalDateTime createdAt;
+    private LocalDateTime cancelledAt;
 
     public Booking() { }
     public Booking(String id, String customerId, String tripId, String seatNumber, String ticketId, BigDecimal totalPrice, BookingStatus status, LocalDateTime createdAt) { this.id = id; this.customerId = customerId; this.tripId = tripId; this.seatNumber = seatNumber; this.ticketId = ticketId; this.totalPrice = totalPrice; this.status = status; this.createdAt = createdAt; }
@@ -25,6 +26,7 @@ public class Booking {
     public BigDecimal getTotalPrice() { return totalPrice; } public void setTotalPrice(BigDecimal totalPrice) { this.totalPrice = totalPrice; }
     public BookingStatus getStatus() { return status; } public void setStatus(BookingStatus status) { this.status = status; }
     public LocalDateTime getCreatedAt() { return createdAt; } public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getCancelledAt() { return cancelledAt; } public void setCancelledAt(LocalDateTime cancelledAt) { this.cancelledAt = cancelledAt; }
     @Override public String toString() { return "Booking{id='" + id + "', customerId='" + customerId + "', tripId='" + tripId + "', seatNumber='" + seatNumber + "', status=" + status + '}'; }
     @Override public boolean equals(Object object) { if (this == object) return true; if (!(object instanceof Booking booking)) return false; return Objects.equals(id, booking.id); }
     @Override public int hashCode() { return Objects.hash(id); }
