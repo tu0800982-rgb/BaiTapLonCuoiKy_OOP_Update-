@@ -18,6 +18,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleBadRequest(Exception exception) { return ResponseEntity.badRequest().body(ApiResponse.failure(exception.getMessage() == null ? "Invalid request" : exception.getMessage())); }
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Void>> handleValidation(MethodArgumentNotValidException exception) { String message = exception.getBindingResult().getFieldErrors().stream().findFirst().map(error -> error.getField() + " is invalid").orElse("Invalid request"); return ResponseEntity.badRequest().body(ApiResponse.failure(message)); }
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUnauthorized(UnauthorizedException exception) { return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ApiResponse.failure(exception.getMessage())); }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleUnexpected(Exception exception) { return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ApiResponse.failure("An unexpected server error occurred")); }
 }

@@ -25,7 +25,12 @@ class BusBookingApplicationTests {
     void tripsSeatsAndDashboardAreAvailable() throws Exception {
         mockMvc.perform(get("/api/trips")).andExpect(status().isOk()).andExpect(jsonPath("$.success").value(true)).andExpect(jsonPath("$.data.length()").value(6));
         mockMvc.perform(get("/api/trips/TRP-001/seats")).andExpect(status().isOk()).andExpect(jsonPath("$.data.length()").value(45));
-        mockMvc.perform(get("/api/staff/dashboard")).andExpect(status().isOk()).andExpect(jsonPath("$.data.availableSeats").isNumber());
+        mockMvc.perform(get("/api/staff/dashboard")).andExpect(status().isUnauthorized());
+        String loginContent = mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("{\"phone\":\"0987654321\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.role").value("ADMIN")).andReturn().getResponse().getContentAsString();
+        String token = objectMapper.readTree(loginContent).path("data").path("accessToken").asText();
+        mockMvc.perform(get("/api/staff/dashboard").header("X-Session-Token", token)).andExpect(status().isOk()).andExpect(jsonPath("$.data.availableSeats").isNumber());
+        mockMvc.perform(get("/api/bookings/my").header("X-Session-Token", token)).andExpect(status().isOk()).andExpect(jsonPath("$.data").isArray());
     }
 
     @Test

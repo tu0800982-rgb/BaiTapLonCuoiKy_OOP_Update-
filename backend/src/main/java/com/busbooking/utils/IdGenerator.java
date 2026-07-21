@@ -10,5 +10,6 @@ public final class IdGenerator {
     public static String generateTicketId() { return next("TKT"); }
     public static String generatePaymentId() { return next("PAY"); }
     public static String generateTripId() { return next("TRP"); }
+    public static String generateUserId() { return next("USR"); }
     private static String next(String prefix) { return prefix + "-" + SEQUENCE.incrementAndGet(); }
 }

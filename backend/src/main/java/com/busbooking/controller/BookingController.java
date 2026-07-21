@@ -5,6 +5,7 @@ import com.busbooking.dto.BookingRequestDTO;
 import com.busbooking.dto.BookingResponseDTO;
 import com.busbooking.dto.BookingDetailsResponseDTO;
 import com.busbooking.service.BookingService;
+import com.busbooking.service.AuthService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -22,10 +23,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/bookings")
 public class BookingController {
     private final BookingService bookingService;
-    public BookingController(BookingService bookingService) { this.bookingService = bookingService; }
+    private final AuthService authService;
+    public BookingController(BookingService bookingService, AuthService authService) { this.bookingService = bookingService; this.authService = authService; }
     @PostMapping public ResponseEntity<ApiResponse<BookingResponseDTO>> bookTicket(@Valid @RequestBody BookingRequestDTO request) { return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Booking created successfully", bookingService.bookTicket(request))); }
     @GetMapping("/{bookingId}") public ResponseEntity<ApiResponse<BookingResponseDTO>> getBooking(@PathVariable String bookingId) { return ResponseEntity.ok(ApiResponse.success("Booking retrieved successfully", bookingService.findBooking(bookingId))); }
     @GetMapping("/search") public ResponseEntity<ApiResponse<BookingDetailsResponseDTO>> searchBooking(@RequestParam String bookingId, @RequestParam String phone) { return ResponseEntity.ok(ApiResponse.success("Booking retrieved successfully", bookingService.findBookingDetails(bookingId, phone))); }
     @GetMapping("/customer/{customerId}") public ResponseEntity<ApiResponse<List<BookingResponseDTO>>> getBookingHistory(@PathVariable String customerId) { return ResponseEntity.ok(ApiResponse.success("Booking history retrieved successfully", bookingService.findBookingHistory(customerId))); }
+    @GetMapping("/my") public ResponseEntity<ApiResponse<List<BookingResponseDTO>>> getMyBookingHistory(@org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token) { return ResponseEntity.ok(ApiResponse.success("Booking history retrieved successfully", bookingService.findBookingHistoryByPhone(authService.requireUser(token).getPhone()))); }
     @PutMapping("/{bookingId}/cancel") public ResponseEntity<ApiResponse<BookingResponseDTO>> cancelBooking(@PathVariable String bookingId) { return ResponseEntity.ok(ApiResponse.success("Booking cancelled successfully", bookingService.cancelBooking(bookingId))); }
 }
