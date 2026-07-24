@@ -50,6 +50,10 @@ public class SeatRepository {
                 .filter(seat -> seat.getTripId().equals(tripId) && seat.getStatus() == SeatStatus.AVAILABLE).count();
     }
 
+    public long countSeats(String tripId) {
+        return seats.stream().filter(seat -> seat.getTripId().equals(tripId)).count();
+    }
+
     public long countBookedSeats(String tripId) {
         return seats.stream().filter(seat -> seat.getTripId().equals(tripId) && seat.getStatus() == SeatStatus.BOOKED)
                 .count();

@@ -70,6 +70,7 @@ public class TripService {
     private TripResponseDTO toResponse(BusTrip trip) {
         return new TripResponseDTO(trip.getId(), trip.getBusCompany(), trip.getBusType(), trip.getDeparture(),
                 trip.getDestination(), trip.getDepartureDate(), trip.getDepartureTime(), trip.getArrivalTime(),
-                trip.getBasePrice(), (int) seatRepository.countAvailableSeats(trip.getId()));
+                trip.getBasePrice(), (int) seatRepository.countAvailableSeats(trip.getId()),
+                (int) seatRepository.countSeats(trip.getId()));
     }
 }

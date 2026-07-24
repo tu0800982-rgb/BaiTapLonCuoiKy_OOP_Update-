@@ -16,6 +16,7 @@ D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\DashboardRe
 D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\LoginRequestDTO.java
 D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\PaymentRequestDTO.java
 D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\PaymentResponseDTO.java
+D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\ProfileUpdateRequestDTO.java
 D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\RegisterRequestDTO.java
 D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\ReportResponseDTO.java
 D:\BaiTapLonCuoiKy_OOP_Demo\backend\src\main\java\com\busbooking\dto\SeatResponseDTO.java

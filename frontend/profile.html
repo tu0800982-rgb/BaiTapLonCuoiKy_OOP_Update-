@@ -26,18 +26,20 @@
                         <p id="profileRole" class="profile-role"></p>
                     </div>
                 </div>
-                <div class="profile-details" aria-label="Thông tin cá nhân">
-                    <div class="profile-field"><span>Họ và tên</span><strong id="profileName"></strong></div>
+                <form id="profileForm" class="profile-details" aria-label="Thông tin cá nhân">
+                    <label class="profile-field"><span>Họ và tên</span><input id="profileName" name="fullName" type="text" maxlength="100" required disabled></label>
                     <div class="profile-field"><span>Số điện thoại</span><strong id="profilePhone"></strong></div>
-                    <div class="profile-field"><span>Email</span><strong id="profileEmail"></strong></div>
+                    <label class="profile-field"><span>Email</span><input id="profileEmail" name="email" type="email" maxlength="100" placeholder="example@email.com" disabled></label>
                     <div class="profile-field"><span>Loại tài khoản</span><strong id="profileAccountType"></strong></div>
-                </div>
+                    <div class="profile-actions"><button id="editButton" class="button button-primary" type="button"><i class="fa-regular fa-pen-to-square"></i> Chỉnh sửa</button><button id="saveButton" class="button button-primary" type="submit" hidden><i class="fa-solid fa-check"></i> Lưu thay đổi</button><button id="cancelButton" class="button button-secondary" type="button" hidden>Hủy</button></div>
+                </form>
                 <button id="backButton" class="button button-secondary" type="button"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
             </div>
         </section>
     </main>
     <div id="footer"></div>
     <script src="js/common.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/profile.js"></script>
 </body>
 

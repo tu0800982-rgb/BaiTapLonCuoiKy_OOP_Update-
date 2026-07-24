@@ -3,6 +3,7 @@ package com.busbooking.service;
 import com.busbooking.dto.AuthResponseDTO;
 import com.busbooking.dto.LoginRequestDTO;
 import com.busbooking.dto.RegisterRequestDTO;
+import com.busbooking.dto.ProfileUpdateRequestDTO;
 import com.busbooking.enums.UserRole;
 import com.busbooking.exception.UnauthorizedException;
 import com.busbooking.exception.ValidationException;
@@ -45,6 +46,13 @@ public class AuthService {
             throw new UnauthorizedException("Bạn cần đăng nhập bằng tài khoản quản trị viên để xem dashboard");
     }
 
+    public AuthResponseDTO updateProfile(String token, ProfileUpdateRequestDTO request) {
+        User user = requireUser(token);
+        user.setFullName(request.getFullName().trim());
+        user.setEmail(request.getEmail() == null ? "" : request.getEmail().trim());
+        return toResponse(user, token);
+    }
+
     public User requireUser(String token) {
         User user = token == null ? null : sessions.get(token);
         if (user == null)
@@ -55,7 +63,11 @@ public class AuthService {
     private AuthResponseDTO createSession(User user) {
         String token = UUID.randomUUID().toString();
         sessions.put(token, user);
-        return new AuthResponseDTO(user.getId(), user.getFullName(), user.getPhone(), user.getRole(), token);
+        return toResponse(user, token);
+    }
+
+    private AuthResponseDTO toResponse(User user, String token) {
+        return new AuthResponseDTO(user.getId(), user.getFullName(), user.getPhone(), user.getEmail(), user.getRole(), token);
     }
 
     private String normalizePhone(String phone) {

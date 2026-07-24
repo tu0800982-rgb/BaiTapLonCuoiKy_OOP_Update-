@@ -15,13 +15,14 @@ public class TripResponseDTO {
     private LocalTime arrivalTime;
     private BigDecimal basePrice;
     private int availableSeats;
+    private int totalSeats;
 
     public TripResponseDTO() {
     }
 
     public TripResponseDTO(String tripId, String busCompany, String busType, String departure, String destination,
             LocalDate departureDate, LocalTime departureTime, LocalTime arrivalTime, BigDecimal basePrice,
-            int availableSeats) {
+            int availableSeats, int totalSeats) {
         this.tripId = tripId;
         this.busCompany = busCompany;
         this.busType = busType;
@@ -32,6 +33,7 @@ public class TripResponseDTO {
         this.arrivalTime = arrivalTime;
         this.basePrice = basePrice;
         this.availableSeats = availableSeats;
+        this.totalSeats = totalSeats;
     }
 
     public String getTripId() {
@@ -112,5 +114,13 @@ public class TripResponseDTO {
 
     public void setAvailableSeats(int availableSeats) {
         this.availableSeats = availableSeats;
+    }
+
+    public int getTotalSeats() {
+        return totalSeats;
+    }
+
+    public void setTotalSeats(int totalSeats) {
+        this.totalSeats = totalSeats;
     }
 }
