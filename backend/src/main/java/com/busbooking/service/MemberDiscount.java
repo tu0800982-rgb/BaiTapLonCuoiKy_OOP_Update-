@@ -7,6 +7,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class MemberDiscount implements DiscountPolicy {
     private static final BigDecimal RATE = new BigDecimal("0.10");
-    @Override public CustomerType getCustomerType() { return CustomerType.MEMBER; }
-    @Override public BigDecimal calculateDiscount(BigDecimal amount) { return amount.multiply(RATE); }
+
+    @Override
+    public CustomerType getCustomerType() {
+        return CustomerType.MEMBER;
+    }
+
+    @Override
+    public BigDecimal calculateDiscount(BigDecimal amount) {
+        return amount.multiply(RATE);
+    }
 }

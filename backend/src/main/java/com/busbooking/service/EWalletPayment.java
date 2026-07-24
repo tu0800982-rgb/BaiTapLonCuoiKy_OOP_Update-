@@ -7,6 +7,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class EWalletPayment implements PaymentMethod {
-    @Override public PaymentMethodType getType() { return PaymentMethodType.EWALLET; }
-    @Override public void process(Payment payment) { payment.setStatus(PaymentStatus.SUCCESS); }
+    @Override
+    public PaymentMethodType getType() {
+        return PaymentMethodType.EWALLET;
+    }
+
+    @Override
+    public void process(Payment payment) {
+        payment.setStatus(PaymentStatus.SUCCESS);
+    }
 }

@@ -7,6 +7,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CashPayment implements PaymentMethod {
-    @Override public PaymentMethodType getType() { return PaymentMethodType.CASH; }
-    @Override public void process(Payment payment) { payment.setStatus(PaymentStatus.SUCCESS); }
+    @Override
+    public PaymentMethodType getType() {
+        return PaymentMethodType.CASH;
+    }
+
+    @Override
+    public void process(Payment payment) {
+        payment.setStatus(PaymentStatus.SUCCESS);
+    }
 }

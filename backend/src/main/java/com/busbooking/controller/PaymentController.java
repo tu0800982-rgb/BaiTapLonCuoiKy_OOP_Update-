@@ -18,7 +18,20 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/payments")
 public class PaymentController {
     private final PaymentService paymentService;
-    public PaymentController(PaymentService paymentService) { this.paymentService = paymentService; }
-    @PostMapping public ResponseEntity<ApiResponse<PaymentResponseDTO>> pay(@Valid @RequestBody PaymentRequestDTO request) { return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Payment processed successfully", paymentService.pay(request))); }
-    @GetMapping("/{paymentId}") public ResponseEntity<ApiResponse<PaymentResponseDTO>> getPayment(@PathVariable String paymentId) { return ResponseEntity.ok(ApiResponse.success("Payment retrieved successfully", paymentService.findPayment(paymentId))); }
+
+    public PaymentController(PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<PaymentResponseDTO>> pay(@Valid @RequestBody PaymentRequestDTO request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Payment processed successfully", paymentService.pay(request)));
+    }
+
+    @GetMapping("/{paymentId}")
+    public ResponseEntity<ApiResponse<PaymentResponseDTO>> getPayment(@PathVariable String paymentId) {
+        return ResponseEntity
+                .ok(ApiResponse.success("Payment retrieved successfully", paymentService.findPayment(paymentId)));
+    }
 }

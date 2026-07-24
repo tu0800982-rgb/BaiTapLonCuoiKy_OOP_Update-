@@ -5,5 +5,6 @@ import java.math.BigDecimal;
 
 public interface DiscountPolicy {
     CustomerType getCustomerType();
+
     BigDecimal calculateDiscount(BigDecimal amount);
 }

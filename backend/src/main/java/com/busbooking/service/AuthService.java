@@ -18,29 +18,37 @@ import org.springframework.stereotype.Service;
 public class AuthService {
     private final UserRepository userRepository;
     private final Map<String, User> sessions = new ConcurrentHashMap<>();
-    public AuthService(UserRepository userRepository) { this.userRepository = userRepository; }
+
+    public AuthService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public AuthResponseDTO register(RegisterRequestDTO request) {
         String phone = normalizePhone(request.getPhone());
-        if (userRepository.findByPhone(phone).isPresent()) throw new ValidationException("Số điện thoại này đã được đăng ký");
-        User user = userRepository.save(new User(IdGenerator.generateUserId(), request.getFullName().trim(), phone, "", phone, UserRole.CUSTOMER));
+        if (userRepository.findByPhone(phone).isPresent())
+            throw new ValidationException("Số điện thoại này đã được đăng ký");
+        User user = userRepository.save(new User(IdGenerator.generateUserId(), request.getFullName().trim(), phone, "",
+                phone, UserRole.CUSTOMER));
         return createSession(user);
     }
 
     public AuthResponseDTO login(LoginRequestDTO request) {
         String phone = normalizePhone(request.getPhone());
-        User user = userRepository.findByPhone(phone).orElseThrow(() -> new UnauthorizedException("Số điện thoại chưa được đăng ký"));
+        User user = userRepository.findByPhone(phone)
+                .orElseThrow(() -> new UnauthorizedException("Số điện thoại chưa được đăng ký"));
         return createSession(user);
     }
 
     public void requireAdmin(String token) {
         User user = requireUser(token);
-        if (user == null || user.getRole() != UserRole.ADMIN) throw new UnauthorizedException("Bạn cần đăng nhập bằng tài khoản quản trị viên để xem dashboard");
+        if (user == null || user.getRole() != UserRole.ADMIN)
+            throw new UnauthorizedException("Bạn cần đăng nhập bằng tài khoản quản trị viên để xem dashboard");
     }
 
     public User requireUser(String token) {
         User user = token == null ? null : sessions.get(token);
-        if (user == null) throw new UnauthorizedException("Bạn cần đăng nhập để sử dụng tính năng này");
+        if (user == null)
+            throw new UnauthorizedException("Bạn cần đăng nhập để sử dụng tính năng này");
         return user;
     }
 
@@ -49,8 +57,10 @@ public class AuthService {
         sessions.put(token, user);
         return new AuthResponseDTO(user.getId(), user.getFullName(), user.getPhone(), user.getRole(), token);
     }
+
     private String normalizePhone(String phone) {
-        if (phone == null || !phone.matches("\\d{10}")) throw new ValidationException("Số điện thoại phải gồm đúng 10 chữ số");
+        if (phone == null || !phone.matches("\\d{10}"))
+            throw new ValidationException("Số điện thoại phải gồm đúng 10 chữ số");
         return phone;
     }
 }

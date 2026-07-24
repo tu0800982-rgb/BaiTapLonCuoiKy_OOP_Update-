@@ -14,9 +14,14 @@ import java.time.LocalTime;
 import java.util.List;
 
 public record BookingDetailsResponseDTO(
-        String bookingId, String ticketId, BookingStatus bookingStatus, TicketStatus ticketStatus, LocalDateTime bookingTime,
-        String customerName, String phone, String email, CustomerType customerType,
-        String tripId, String busCompany, String busType, String departure, String destination, LocalDate departureDate, LocalTime departureTime, LocalTime arrivalTime,
-        String seatNumber, SeatType seatType, SeatStatus seatStatus, BigDecimal basePrice, BigDecimal vipSurcharge, BigDecimal discount, BigDecimal totalPrice,
-        String paymentId, PaymentMethodType paymentMethod, PaymentStatus paymentStatus, LocalDateTime paymentTime,
-        List<TransactionHistoryDTO> transactionHistory) { }
+                String bookingId, String ticketId, BookingStatus bookingStatus, TicketStatus ticketStatus,
+                LocalDateTime bookingTime,
+                String customerName, String phone, String email, CustomerType customerType,
+                String tripId, String busCompany, String busType, String departure, String destination,
+                LocalDate departureDate, LocalTime departureTime, LocalTime arrivalTime,
+                String seatNumber, SeatType seatType, SeatStatus seatStatus, BigDecimal basePrice,
+                BigDecimal vipSurcharge, BigDecimal discount, BigDecimal totalPrice,
+                String paymentId, PaymentMethodType paymentMethod, PaymentStatus paymentStatus,
+                LocalDateTime paymentTime,
+                List<TransactionHistoryDTO> transactionHistory) {
+}

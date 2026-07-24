@@ -22,8 +22,39 @@ public class DashboardController {
     private final DashboardService dashboardService;
     private final AuthService authService;
     private final BookingService bookingService;
-    public DashboardController(DashboardService dashboardService, AuthService authService, BookingService bookingService) { this.dashboardService = dashboardService; this.authService = authService; this.bookingService = bookingService; }
-    @GetMapping("/dashboard") public ResponseEntity<ApiResponse<DashboardResponseDTO>> getDashboard(@org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token) { authService.requireAdmin(token); return ResponseEntity.ok(ApiResponse.success("Dashboard retrieved successfully", dashboardService.getDashboard())); }
-    @GetMapping("/report") public ResponseEntity<ApiResponse<ReportResponseDTO>> getReport(@org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token) { authService.requireAdmin(token); return ResponseEntity.ok(ApiResponse.success("Report retrieved successfully", dashboardService.getRevenue())); }
-    @GetMapping("/bookings") public ResponseEntity<ApiResponse<List<BookingDetailsResponseDTO>>> getAllBookings(@org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token, @org.springframework.web.bind.annotation.RequestParam(required = false) String keyword, @org.springframework.web.bind.annotation.RequestParam(required = false) BookingStatus bookingStatus, @org.springframework.web.bind.annotation.RequestParam(required = false) PaymentStatus paymentStatus, @org.springframework.web.bind.annotation.RequestParam(required = false) String busCompany, @org.springframework.web.bind.annotation.RequestParam(required = false) LocalDate departureDate) { authService.requireAdmin(token); return ResponseEntity.ok(ApiResponse.success("All booking details retrieved successfully", bookingService.findAllBookingDetails(keyword, bookingStatus, paymentStatus, busCompany, departureDate))); }
+
+    public DashboardController(DashboardService dashboardService, AuthService authService,
+            BookingService bookingService) {
+        this.dashboardService = dashboardService;
+        this.authService = authService;
+        this.bookingService = bookingService;
+    }
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<ApiResponse<DashboardResponseDTO>> getDashboard(
+            @org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token) {
+        authService.requireAdmin(token);
+        return ResponseEntity
+                .ok(ApiResponse.success("Dashboard retrieved successfully", dashboardService.getDashboard()));
+    }
+
+    @GetMapping("/report")
+    public ResponseEntity<ApiResponse<ReportResponseDTO>> getReport(
+            @org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token) {
+        authService.requireAdmin(token);
+        return ResponseEntity.ok(ApiResponse.success("Report retrieved successfully", dashboardService.getRevenue()));
+    }
+
+    @GetMapping("/bookings")
+    public ResponseEntity<ApiResponse<List<BookingDetailsResponseDTO>>> getAllBookings(
+            @org.springframework.web.bind.annotation.RequestHeader(value = "X-Session-Token", required = false) String token,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) String keyword,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) BookingStatus bookingStatus,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) PaymentStatus paymentStatus,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) String busCompany,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) LocalDate departureDate) {
+        authService.requireAdmin(token);
+        return ResponseEntity.ok(ApiResponse.success("All booking details retrieved successfully", bookingService
+                .findAllBookingDetails(keyword, bookingStatus, paymentStatus, busCompany, departureDate)));
+    }
 }
