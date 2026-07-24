@@ -21,7 +21,7 @@
             <h1>Chọn hành trình phù hợp</h1>
             <p>So sánh giờ chạy, loại xe và chỗ trống trước khi đặt.</p>
         </div>
-        <section class="filter-panel"><label>Điểm đi<select id="departure">
+        <form id="tripFilterForm" class="filter-panel"><label>Điểm đi<select id="departure">
                     <option value="">Tất cả</option>
                     <option value="Ha Noi">Hà Nội</option>
                     <option value="Hai Phong">Hải Phòng</option>
@@ -37,8 +37,8 @@
                 </select></label><label>Giá tối thiểu<input id="minimumPrice" type="number" min="0"
                     placeholder="150000"></label><label>Giá tối đa<input id="maximumPrice" type="number" min="0"
                     placeholder="200000"></label><label>Loại xe<input id="busType" type="text"
-                    placeholder="Ví dụ: Limousine"></label><button class="button button-primary" id="filterButton"><i
-                    class="fa-solid fa-filter"></i> Lọc chuyến</button></section>
+                    placeholder="Ví dụ: Limousine"></label><button class="button button-primary" id="filterButton" type="submit"><i
+                    class="fa-solid fa-filter"></i> Lọc chuyến</button></form>
         <section id="tripList" class="trip-list" aria-live="polite"></section>
     </main>
     <div id="footer"></div>
